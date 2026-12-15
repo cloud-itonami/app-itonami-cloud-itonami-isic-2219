@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-221-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2219",
+  "ontologySha256": "00c0659d586cfa7256ee8c7a964de852d53c82346afe49514287e4f6ea878c13",
+  "ontologyMetadataSha256": "c8b968bc8219edb66caca9409fda22834c55e0431b97792a0ef446695a96aa7d",
+  "sdkTreeSha256": "1438b596da4b3603d11d0c55aa0cb0adf63acb928c644320ee9302622e55bb9d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3e19662db8650b534cdff58a5451128bd051415d656cc33692371d29a4cbea3f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "717f6400dc412cad1c0f8c476b129eef34ae58d503688b3214845c022ceea0ac"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "36ce356a49336d70c9d4a86b459e99b1326cfc0ad28748da34b8c463019425de"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeRubberPartBatch.ts",
+      "sha256": "42538995b92d0a7bc9cc0fb41473300d454b375eea5ec65889479d1644519785"
+    },
+    {
+      "path": "sdk/ontology/actions/issueRubberCompoundCertificate.ts",
+      "sha256": "d0f135bf953c24adab5689fc7c0c228e1be468a079e7a52ebaa89a479fb80e15"
+    },
+    {
+      "path": "sdk/ontology/actions/launchCompressionSetTest.ts",
+      "sha256": "fd6f263b7b94ddebff6240f9d9c7df22aa20d132d60fd3236026206e90fd9de7"
+    },
+    {
+      "path": "sdk/ontology/actions/screenEndOfLineDefects.ts",
+      "sha256": "cfc6a40bf7873936b77d4db45a30532aaf80e6b8dcf2794379c86ebf16020a90"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyMaterialSpecEvidence.ts",
+      "sha256": "8cb7d036a2f3cfb0ac27900abb96bf9db4a1e828786ae9b8840534b50ddea2ea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "03233f4e4308989a3b74f02b8b6dbb36ce180e982e09aec53c37b94773b5f07f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9998fd5ba4323e90d6225d26d58965a3c143484c3583c77bfbc1e05f53a84f80"
+    },
+    {
+      "path": "sdk/ontology/objects/CompressionSetTestMission.ts",
+      "sha256": "11ed43c8d6cf08814dbf33879578d66aaaa82bfde9632cc1343501566582266a"
+    },
+    {
+      "path": "sdk/ontology/objects/DefectScreeningRecord.ts",
+      "sha256": "4b6bd11e11fc808e5ced1d9b7226860fa642610d71e138d399f67560d8d44f2d"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialSpecEvidence.ts",
+      "sha256": "b817d8e033322ff458b82820ebc2980abedffcceeb580480d13863ed913bd522"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "3929a4d997154ec87daa066d40c8c96811de8d93cb65d89be24160f0607e7acf"
+    },
+    {
+      "path": "sdk/ontology/objects/RubberCompoundCertificate.ts",
+      "sha256": "fb058343173fa4caec7adfe864e2535cbef63bc610d0027b0edd940a3db005aa"
+    },
+    {
+      "path": "sdk/ontology/objects/RubberPartBatch.ts",
+      "sha256": "ff1a86a5a09c321d8baa92f9eac4dfacd028343462c032e7fed1ee9396456834"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
