@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2219
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rubberproductsmanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2219")
+  (:iri-base "https://itonami.cloud/ns/rubber-products-manufacture#")
+
+  (class :rubber-products-manufacture/RubberPartBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/batchCode :rubber-products-manufacture/compoundSpec :rubber-products-manufacture/productClass :rubber-products-manufacture/intakeTimestamp :rubber-products-manufacture/isAutoEligible :rubber-products-manufacture/quantity])
+    (:invariant "The governor must not be co-located with the Rubber Advisor proposal node; it independently validates batch progression.")
+    (:meaning "independent-censor"))
+
+  (class :rubber-products-manufacture/MaterialSpecEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/checklistStatus :rubber-products-manufacture/verifiedAt :rubber-products-manufacture/evidenceCount :rubber-products-manufacture/isConformant])
+    (:invariant "The advisor may propose but never unilaterally approve a batch; approval requires governor sign-off.")
+    (:meaning "contained-intelligence-proposal-node"))
+
+  (class :rubber-products-manufacture/DefectScreeningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/screeningResult :rubber-products-manufacture/dimensionalDeviation :rubber-products-manufacture/porosityScore :rubber-products-manufacture/flashWeightGrams :rubber-products-manufacture/screenedAt])
+    (:invariant "A batch may only advance to the next phase when all prior phases are marked completed and no invariant is violated.")
+    (:meaning "phase-transition-guard"))
+
+  (class :rubber-products-manufacture/CompressionSetTestMission
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/testStatus :rubber-products-manufacture/compressionSetPercent :rubber-products-manufacture/testDurationHours :rubber-products-manufacture/startedAt :rubber-products-manufacture/robotId])
+    (:invariant "Every material-spec evidence item must be immutable once recorded; corrections require a new evidence entry with a supersession link.")
+    (:meaning "audit-trail"))
+
+  (class :rubber-products-manufacture/RubberCompoundCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/certificateNumber :rubber-products-manufacture/issuedAt :rubber-products-manufacture/isFinalized :rubber-products-manufacture/expiryDate])
+    (:invariant "The robot test cell must complete ASTM D395 within the prescribed duration; premature termination invalidates the compression-set result.")
+    (:meaning "automated-verification-cell"))
+
+  (class :rubber-products-manufacture/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-products-manufacture/DomainGovernedArtifact])
+    (:primary-key :rubber-products-manufacture/entityId)
+    (:required [:rubber-products-manufacture/entityId :rubber-products-manufacture/phaseName :rubber-products-manufacture/phaseOrder :rubber-products-manufacture/isCompleted :rubber-products-manufacture/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A named phase in the rubber-part-batch production pipeline (intake, verify, screen, test, certify)."))
+
+  (relation :rubber-products-manufacture/batchHasEvidence
+    (:from :rubber-products-manufacture/RubberPartBatch)
+    (:to :rubber-products-manufacture/MaterialSpecEvidence)
+    (:foreign-key :rubber-products-manufacture/entityId))
+
+  (relation :rubber-products-manufacture/batchHasScreening
+    (:from :rubber-products-manufacture/RubberPartBatch)
+    (:to :rubber-products-manufacture/DefectScreeningRecord)
+    (:foreign-key :rubber-products-manufacture/entityId))
+
+  (relation :rubber-products-manufacture/batchHasTestMission
+    (:from :rubber-products-manufacture/RubberPartBatch)
+    (:to :rubber-products-manufacture/CompressionSetTestMission)
+    (:foreign-key :rubber-products-manufacture/entityId))
+
+  (relation :rubber-products-manufacture/batchHasCertificate
+    (:from :rubber-products-manufacture/RubberPartBatch)
+    (:to :rubber-products-manufacture/RubberCompoundCertificate)
+    (:foreign-key :rubber-products-manufacture/entityId))
+
+  (relation :rubber-products-manufacture/batchHasPhase
+    (:from :rubber-products-manufacture/RubberPartBatch)
+    (:to :rubber-products-manufacture/ProductionPhase)
+    (:foreign-key :rubber-products-manufacture/entityId))
+
+  (action :rubber-products-manufacture/intake-rubber-part-batch
+    (:target :rubber-products-manufacture/RubberPartBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new rubber-part-batch with directory patch normalization and phase-3 auto-eligibility check."))
+
+  (action :rubber-products-manufacture/verify-material-spec-evidence
+    (:target :rubber-products-manufacture/MaterialSpecEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run per-product-class material-spec evidence checklist verification for a batch."))
+
+  (action :rubber-products-manufacture/screen-end-of-line-defects
+    (:target :rubber-products-manufacture/DefectScreeningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform dimensional, porosity, and flash quality screening on a batch."))
+
+  (action :rubber-products-manufacture/launch-compression-set-test
+    (:target :rubber-products-manufacture/CompressionSetTestMission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule and initiate a robot ASTM D395 compression-set-test verification mission."))
+
+  (action :rubber-products-manufacture/issue-rubber-compound-certificate
+    (:target :rubber-products-manufacture/RubberCompoundCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize and issue a Rubber Compound Test Certificate after all verification steps pass."))
+
+)
