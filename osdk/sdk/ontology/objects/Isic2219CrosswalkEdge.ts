@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaterialSpecEvidence } from './MaterialSpecEvidence.js';
-import type { DefectScreeningRecord } from './DefectScreeningRecord.js';
-import type { CompressionSetTestMission } from './CompressionSetTestMission.js';
-import type { RubberCompoundCertificate } from './RubberCompoundCertificate.js';
-import type { ProductionPhase } from './ProductionPhase.js';
+import type { Isic2219ConceptNode } from './Isic2219ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,43 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RubberPartBatch {
+export namespace Isic2219CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchCode'
-    | 'compoundSpec'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isAutoEligible'
-    | 'productClass'
-    | 'quantity'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certificates: RubberCompoundCertificate.ObjectSet;
-    readonly evidenceRecords: MaterialSpecEvidence.ObjectSet;
-    readonly phases: ProductionPhase.ObjectSet;
-    readonly screeningRecords: DefectScreeningRecord.ObjectSet;
-    readonly testMissions: CompressionSetTestMission.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2219ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompoundSpec'
+     *   display name: 'ConceptNodeId'
      */
-    readonly compoundSpec: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace RubberPartBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,27 +82,33 @@ export namespace RubberPartBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAutoEligible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAutoEligible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductClass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productClass: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'TargetConceptCode'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,35 +124,35 @@ export namespace RubberPartBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RubberPartBatch, RubberPartBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2219CrosswalkEdge, Isic2219CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RubberPartBatch.Props = keyof RubberPartBatch.Props,
-  > = $Osdk.Instance<RubberPartBatch, OPTIONS, K>;
+    K extends keyof Isic2219CrosswalkEdge.Props = keyof Isic2219CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2219CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RubberPartBatch.Props = keyof RubberPartBatch.Props,
+    K extends keyof Isic2219CrosswalkEdge.Props = keyof Isic2219CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RubberPartBatch extends $ObjectTypeDefinition {
+export interface Isic2219CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RubberPartBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2219CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RubberPartBatch.ObjectSet;
-    props: RubberPartBatch.Props;
-    linksType: RubberPartBatch.Links;
-    strictProps: RubberPartBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RubberPartBatch';
-    description: 'A manufactured lot of molded or extruded rubber parts of one compound/spec, either electronics/consumer gasket-and-case or automotive rubber-component.';
-    displayName: 'Rubber Part Batch';
+    objectSet: Isic2219CrosswalkEdge.ObjectSet;
+    props: Isic2219CrosswalkEdge.Props;
+    linksType: Isic2219CrosswalkEdge.Links;
+    strictProps: Isic2219CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2219CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2219 concepts to external registries.';
+    displayName: 'ISIC-2219 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,34 +160,30 @@ export interface RubberPartBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificates: $ObjectMetadata.Link<RubberCompoundCertificate, true>;
-      evidenceRecords: $ObjectMetadata.Link<MaterialSpecEvidence, true>;
-      phases: $ObjectMetadata.Link<ProductionPhase, true>;
-      screeningRecords: $ObjectMetadata.Link<DefectScreeningRecord, true>;
-      testMissions: $ObjectMetadata.Link<CompressionSetTestMission, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2219ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompoundSpec'
+       *   display name: 'ConceptNodeId'
        */
-      compoundSpec: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +193,15 @@ export interface RubberPartBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,27 +217,33 @@ export interface RubberPartBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAutoEligible'
+       *   display name: 'OntologyVerificationState'
        */
-      isAutoEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductClass'
+       *   display name: 'RepositoryAnchorId'
        */
-      productClass: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'TargetConceptCode'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,21 +257,21 @@ export interface RubberPartBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RubberPartBatch';
+    rid: 'ri.Isic2219CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RubberPartBatch = {
+export const Isic2219CrosswalkEdge = {
   type: 'object',
-  apiName: 'RubberPartBatch',
+  apiName: 'Isic2219CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RubberPartBatch',
+    rid: 'ri.Isic2219CrosswalkEdge',
   },
-} satisfies RubberPartBatch & { internalDoNotUseMetadata: { rid: string } } as RubberPartBatch;
+} satisfies Isic2219CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2219CrosswalkEdge;
